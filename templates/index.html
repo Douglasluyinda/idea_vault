@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Idea Vault & Proof Ledger</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; line-height: 1.6; background: #f4f4f9; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        form { margin-bottom: 30px; border-bottom: 1px solid #ddd; padding-bottom: 20px; }
+        input, textarea, select { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        .entry { border-left: 4px solid #007bff; padding: 10px; margin-bottom: 10px; background: #fafafa; font-size: 0.9em; }
+        .hash { font-family: monospace; color: #666; font-size: 0.8em; word-break: break-all; }
+        .tag { font-weight: bold; text-transform: uppercase; font-size: 0.7em; padding: 2px 6px; border-radius: 3px; color: white; }
+        .idea { background: #28a745; }
+        .proof { background: #17a2b8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💡 Idea Vault</h1>
+        
+        <form action="/register" method="POST">
+            <label>Idea ID (IID):</label>
+            <input type="text" name="iid" placeholder="e.g. PROJECT-X" required>
+            
+            <label>Entry Type:</label>
+            <select name="type">
+                <option value="Idea">New Idea Registration</option>
+                <option value="Proof">Add Proof/Update</option>
+            </select>
+            
+            <label>Content:</label>
+            <textarea name="content" rows="3" placeholder="Describe the idea or the proof..." required></textarea>
+            
+            <button type="submit">Append to Ledger</button>
+        </form>
+
+        <h2>History (Append-Only)</h2>
+        <div id="history">
+            {% for item in history %}
+            <div class="entry">
+                <span class="tag {{ item.type|lower }}">{{ item.type }}</span>
+                <strong>{{ item.iid }}</strong> — <i>{{ item.timestamp }}</i>
+                <p>{{ item.content }}</p>
+                <div class="hash">SHA-256: {{ item.sha256 }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
